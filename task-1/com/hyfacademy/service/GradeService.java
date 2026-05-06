@@ -176,6 +176,11 @@ public class GradeService {
     }
 
     public void viewClassStatistic() {
+        if(studentCount == 0){
+            System.out.println("For run statistic you need at least one student");
+            return;
+        }
+
         System.out.println("══════════════════════════════════════════════════════");
         System.out.println("                 CLASS GRADES STATISTICS              ");
         System.out.println("══════════════════════════════════════════════════════");
