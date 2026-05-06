@@ -18,9 +18,7 @@ public class Student{
         totalStudents ++;
     }
 
-    public String getName(){
-        return name;
-    }
+    public String getName(){return name;}
 
     public String getStudentId(){
         return studentId;
