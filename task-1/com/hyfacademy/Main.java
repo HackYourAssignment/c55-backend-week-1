@@ -1,5 +1,6 @@
+package com.hyfacademy;
 
-import service.GradeService;
+import com.hyfacademy.service.GradeService;
 
 
 
