@@ -102,8 +102,18 @@ public class GradeService {
         System.out.printf("%-10s %-20s %-10s %-8s %-8s%n", "ID", "NAME", "AVERAGE", "GRADE", "STATUS");
         System.out.println("══════════════════════════════════════════════════════════════");
 
+        for(int i=0; i < studentCount - 1; i++){
+            for(int j=0; j < studentCount - i - 1; j++){
+                if(students[j].getAverage() < students[j+1].getAverage()){
+                Student lessAverage = students[j];
+                students[j] = students[j+1];
+                students[j+1] = lessAverage;
+                }
+            }
+        }
 
         for (int i=0; i < studentCount; i++){
+
             Student student = students[i];
             double average = student.getAverage();
             String grade = GradeUtils.getLetterGrade(average);
