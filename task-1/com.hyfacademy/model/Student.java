@@ -10,6 +10,7 @@ public class Student{
 
     private static int totalStudents = 0;
 
+
     public Student(String name, String studentId){
         this.name = name;
         this.studentId = studentId;
@@ -27,6 +28,14 @@ public class Student{
 
     public int[] getGrades(){
         return grades;
+    }
+
+    public double getAverage(){
+        return GradeUtils.calculateAverage(grades);
+    }
+
+    public String getStatus(){
+        return GradeUtils.isPassing(getAverage()) ? "PASS" : "FAIL";
     }
 
     public void setGrade(int moduleIndex, int grade){
@@ -48,10 +57,8 @@ public class Student{
 
     @Override
     public String toString(){
-        double avg = GradeUtils.calculateAverage(grades);
-        String status = GradeUtils.isPassing(avg) ? "PASS" : "FAIL";
 
-        return String.format("[%s] %s — Avg: %.2f — %s", studentId, name, avg, status);
+        return String.format("[%s] %s — Avg: %.2f — %s", studentId, name, getAverage(), getStatus());
     }
 
 
