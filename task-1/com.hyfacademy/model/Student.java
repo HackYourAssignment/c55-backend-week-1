@@ -1,5 +1,8 @@
 package model;
 
+
+import util.GradeUtils;
+
 public class Student{
     private String name;
     private String studentId;
@@ -14,9 +17,17 @@ public class Student{
         totalStudents ++;
     }
 
-    public String getName(){return name;}
-    public String getStudentId(){return studentId;}
-    public int[] getGrades(){return grades;}
+    public String getName(){
+        return name;
+    }
+
+    public String getStudentId(){
+        return studentId;
+    }
+
+    public int[] getGrades(){
+        return grades;
+    }
 
     public void setGrade(int moduleIndex, int grade){
         if(moduleIndex<0 || moduleIndex > 4){
@@ -30,28 +41,18 @@ public class Student{
         grades[moduleIndex] = grade;
     }
 
-    public static int getTotalStudents(){return totalStudents;}
-
-
-    public double calculateAverage(){
-        int total = 0;
-
-        for(int grade : grades){
-            total += grade;
-        }
-        return total / (double) grades.length;
-    }
-
-    public boolean isPassed() {
-        return calculateAverage() >= 60;
+    public static int getTotalStudents(){
+        return totalStudents;
     }
 
 
     @Override
     public String toString(){
-        double avg = calculateAverage();
-        String status = isPassed() ? "PASS" : "FAIL";
+        double avg = GradeUtils.calculateAverage(grades);
+        String status = GradeUtils.isPassing(avg) ? "PASS" : "FAIL";
 
         return String.format("[%s] %s — Avg: %.2f — %s", studentId, name, avg, status);
     }
+
+
 }
