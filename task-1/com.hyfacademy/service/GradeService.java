@@ -7,10 +7,11 @@ public class GradeService{
 	private static final int MAX_STUDENTS = 20;
 	private Student[] students;
 	private int studentCount;
-	private static final Scanner scanner = new Scanner(System.in);
+	private final Scanner scanner;
 	public GradeService() {
         this.students = new Student[MAX_STUDENTS];
 	this.studentCount = 0;
+	this.scanner = new Scanner(System.in);
 	}
 	public void addStudent() {
 		if (studentCount >= students.length) {
@@ -32,7 +33,7 @@ public class GradeService{
 	}
 	public void enterGrades() {
 	       	if (studentCount == 0) {
-			System.out.println("No students available.");
+			System.out.println("No students have been added yet.");
 			return;
 		}
 		System.out.print("Enter student ID: ");
@@ -42,24 +43,26 @@ public class GradeService{
 			System.out.println("Student not found.");
 			return;
 		}
-		int[] grades = student.getGrades();
-	       for (int i = 0; i < 5; i++) {
-		       System.out.print("Enter grade for " + GradeUtils.getModuleName(i) + ": ");
-		       int grade = scanner.nextInt();
-		       scanner.nextLine();
+
+	       for (int i = 0; i < GradeUtils.MODULE_COUNT; i++) {
+		       int grade = readIntInRange(
+				       "Enter grade for " + GradeUtils.getModuleName(i) + ": ",
+				       0,
+				       100
+		       );
 		       student.setGrade(i, grade);
 	       }
 	       System.out.println("Grades added for " + student.getName());
 	}
 	public void viewAllStudents() {
 	       	if (studentCount == 0) {
-			System.out.println("No students available.");
+			System.out.println("No students have been added yet.");
 			return;
 		}
 		int passingCount = 0;
 		int failingCount = 0;
 		System.out.println("══════════════════════════════════════════════════════════════");
-		System.out.printf("  %-10s %-20s %-10s %-7s %-7s%n", "ID", "NAME", "AVERAGE", "GRADE", "STATUS");
+		System.out.printf("  %-10s %-24s %7s   %5s   %6s%n", "ID", "NAME", "AVERAGE", "GRADE", "STATUS");
 		System.out.println("══════════════════════════════════════════════════════════════");
 		for (int i = 0; i < studentCount; i++) {
 			Student s = students[i];
@@ -70,7 +73,7 @@ public class GradeService{
 			if (isPass) passingCount++;
 			else failingCount++;
 			
-			System.out.printf(  "  %-10s %-20s %-10.2f %-7s %-7s%n",
+			System.out.printf(  "  %-10s %-24s %7.2f   %5s   %6s%n",
     				s.getStudentId(),
     				s.getName(),
    		 		avg,
@@ -79,12 +82,12 @@ public class GradeService{
 				);
 		}
 		System.out.println("══════════════════════════════════════════════════════════════");
-		System.out.printf("  Total students: %d   Passing: %d   Failing: %d%n",studentCount, passingCount, failingCount);
+		System.out.printf("  Total students: %d   Passing: %d   Failing: %d%n", studentCount, passingCount, failingCount);
 		System.out.println("══════════════════════════════════════════════════════════════");
 	}
 	public void viewStudentReport(){
 		if (studentCount == 0){
-			System.out.println("No students available.");
+			System.out.println("No students have been added yet.");
 			return;
 		}
 		System.out.print("Enter student ID: ");
@@ -95,7 +98,7 @@ public class GradeService{
 			System.out.println("Student not found");
 			return;
 		}
-		int grades[] = s.getGrades();
+		int[] grades = s.getGrades();
 		System.out.println("══════════════════════════════════════");
 		System.out.println("  STUDENT REPORT");
 		System.out.println("══════════════════════════════════════");
@@ -105,15 +108,15 @@ public class GradeService{
 		System.out.println("  MODULE GRADES");
 		System.out.println("──────────────────────────────────────");
 
-		for(int i =0 ; i <5 ; i++) {
+		for (int i = 0; i < GradeUtils.MODULE_COUNT; i++) {
 			int grade = grades[i];
 			String moduleName = GradeUtils.getModuleName(i);
 			boolean pass = GradeUtils.isModulePassing(grade);
 
 			System.out.printf(
-    				"  %-22s : %3d   %s%n",
+    				"  %-22s : %s   %s%n",
     				moduleName,
-    				grade,
+    				GradeUtils.formatGrade(grade),
    	 			pass ? "PASS" : "FAIL"
 				);
 		}
@@ -124,7 +127,7 @@ public class GradeService{
 
 		    System.out.printf("  Average  : %6.2f%n", avg);
 		    System.out.printf("  Grade    : %s%n", letter);
-		    System.out.printf("  Status   : %s%n", isPass ? " PASS" : " FAIL");
+		    System.out.printf("  Status   : %s%n", isPass ? "✓ PASS" : "✗ FAIL");
 		    System.out.println("══════════════════════════════════════");
 	}
 	private Student findStudentById(String id) {
@@ -140,30 +143,47 @@ public class GradeService{
 		String input;
 		do {
 			printMenu();
-			System.out.print("Choose an option: ");
 			input = scanner.nextLine().trim();
 			switch (input) {
 			       	case "1" -> addStudent();
 				case "2" -> enterGrades();
 				case "3" -> viewAllStudents();
 				case "4" -> viewStudentReport();
-				case "0" -> System.out.println("Goodbye!");
+				case "5" -> System.out.println("Goodbye!");
 				default -> System.out.println("Invalid option.");
 			}
 			System.out.println();
 		}
-		while (!input.equals("0"));
+		while (!input.equals("5"));
 	}
 	private void printMenu() {
-		System.out.println("══════════════════════════════");
-    		System.out.println("  HYF Grade Management System");
-   		System.out.println("══════════════════════════════");
-   		System.out.println("  1. Add Student");
-		System.out.println("  2. Enter Grades");
-		System.out.println("  3. View All Students");
-		System.out.println("  4. View Student Report");
-		System.out.println("  0. Exit");
-		System.out.println("══════════════════════════════");
+		System.out.println("╔══════════════════════════════════════╗");
+		System.out.println("║         HYF ACADEMY — GRADE MGR      ║");
+		System.out.println("╚══════════════════════════════════════╝");
+		System.out.println("  1. Add student");
+		System.out.println("  2. Enter grades");
+		System.out.println("  3. View all students");
+		System.out.println("  4. View student report");
+		System.out.println("  5. Exit");
+		System.out.println("══════════════════════════════════════");
+		System.out.print("Choose an option: ");
 
+	}
+
+	private int readIntInRange(String prompt, int minInclusive, int maxInclusive) {
+		while (true) {
+			System.out.print(prompt);
+			String raw = scanner.nextLine().trim();
+			try {
+				int value = Integer.parseInt(raw);
+				if (value < minInclusive || value > maxInclusive) {
+					System.out.printf("Invalid grade. Enter a number between %d and %d.%n", minInclusive, maxInclusive);
+					continue;
+				}
+				return value;
+			} catch (NumberFormatException e) {
+				System.out.println("Invalid input. Please enter a number.");
+			}
+		}
 	}
 }

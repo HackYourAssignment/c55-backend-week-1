@@ -9,25 +9,18 @@ public class Student {
 
 	private static int totalStudents = 0;
         
-	public Student() {
-        	this("Unknown", "Unknown");
-        }
-
-	public Student(String name) {
-		this(name,"Unknown");
-	}
 	public Student(String name, String  studentId) {
         	this.name = name;
 		this.studentId = studentId;
-		this.grades = new int[5];
-		this.totalStudents++;
+		this.grades = new int[GradeUtils.MODULE_COUNT];
+		totalStudents++;
 	}
 	 public String getName()  { return name; }
    	 public String    getStudentId()   { return studentId; }
-   	 public int[]  getGrades() { return grades; }
+   	 public int[]  getGrades() { return grades.clone(); }
 	 public void setGrade(int moduleIndex, int grade) {
-    			if (moduleIndex < 0 || moduleIndex > 4 || grade < 0 || grade > 100) {
-        		System.out.println("Invalid Input");
+    			if (moduleIndex < 0 || moduleIndex >= GradeUtils.MODULE_COUNT || grade < 0 || grade > 100) {
+        		System.out.println("Invalid grade or module index. Module index must be 0-4 and grade must be 0-100.");
         		return;
     		}
 
