@@ -21,10 +21,20 @@ public class GradeUtils {
 		}
 
 		int sum = 0;
+		int gradedCount = 0;
+
 		for (int grade : grades) {
-			sum += grade;
+			if (grade > 0) {
+				sum += grade;
+				gradedCount++;
+			}
 		}
-		return (double) sum / grades.length;
+
+		if (gradedCount == 0) {
+			return 0.0;
+		}
+
+		return (double) sum / gradedCount;
 	}
 
 	public static boolean isPassing(double average) {
