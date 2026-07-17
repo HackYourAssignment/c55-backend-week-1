@@ -4,6 +4,7 @@ package com.hyfacademy.service;
 import com.hyfacademy.model.Student;
 import com.hyfacademy.util.GradeUtils;
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class GradeService {
@@ -96,6 +97,8 @@ public class GradeService {
             return;
         }
 
+        Student[] sorted = Arrays.copyOf(students, studentCount);
+
         int passing = 0;
         int failing = 0;
 
@@ -103,19 +106,19 @@ public class GradeService {
         System.out.printf("%-10s %-20s %-10s %-8s %-8s%n", "ID", "NAME", "AVERAGE", "GRADE", "STATUS");
         System.out.println("══════════════════════════════════════════════════════════════");
 
-        for (int i = 0; i < studentCount - 1; i++) {
-            for (int j = 0; j < studentCount - i - 1; j++) {
-                if (students[j].getAverage() < students[j + 1].getAverage()) {
-                    Student lessAverage = students[j];
-                    students[j] = students[j + 1];
-                    students[j + 1] = lessAverage;
+        for (int i = 0; i < sorted.length - 1; i++) {
+            for (int j = 0; j < sorted.length - i - 1; j++) {
+                if (sorted[j].getAverage() < sorted[j + 1].getAverage()) {
+                    Student lessAverage = sorted[j];
+                    sorted[j] = sorted[j + 1];
+                    sorted[j + 1] = lessAverage;
                 }
             }
         }
 
-        for (int i = 0; i < studentCount; i++) {
+        for (int i = 0; i < sorted.length; i++) {
 
-            Student student = students[i];
+            Student student = sorted[i];
             double average = student.getAverage();
             String grade = GradeUtils.getLetterGrade(average);
             String status = student.getStatus();
@@ -176,7 +179,7 @@ public class GradeService {
     }
 
     public void viewClassStatistic() {
-        if(studentCount == 0){
+        if (studentCount == 0) {
             System.out.println("For run statistic you need at least one student");
             return;
         }

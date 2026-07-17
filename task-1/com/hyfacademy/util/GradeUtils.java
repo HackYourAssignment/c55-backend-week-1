@@ -1,6 +1,6 @@
 package com.hyfacademy.util;
 
-public class GradeUtils{
+public class GradeUtils {
 
     public static final int MODULE_PASS_MARK = 55;
     public static final double TRACK_PASS_AVERAGE = 60.0;
@@ -13,11 +13,14 @@ public class GradeUtils{
             "Input & Output"
     };
 
-    private GradeUtils(){};
+    private GradeUtils() {
+    }
 
-    public static double calculateAverage(int[] grades){
+    ;
+
+    public static double calculateAverage(int[] grades) {
         int total = 0;
-        for(int grade : grades){
+        for (int grade : grades) {
             total += grade;
         }
         return total / (double) grades.length;
@@ -27,14 +30,14 @@ public class GradeUtils{
         return average >= TRACK_PASS_AVERAGE;
     }
 
-    public static boolean isModulePassing(int grade){
+    public static boolean isModulePassing(int grade) {
         return grade >= MODULE_PASS_MARK;
     }
 
-    public static String getLetterGrade(double average){
+    public static String getLetterGrade(double average) {
         int digitFormat = (int) average / 10;
 
-        return switch(digitFormat){
+        return switch (digitFormat) {
             case 10, 9 -> "A";
             case 8 -> "B";
             case 7 -> "C";
@@ -43,7 +46,7 @@ public class GradeUtils{
         };
     }
 
-    public static String formatGrade(int grade){
+    public static String formatGrade(int grade) {
         return String.format("%3d", grade);
     }
 
